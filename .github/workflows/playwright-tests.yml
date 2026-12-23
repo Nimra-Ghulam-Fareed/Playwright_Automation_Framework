@@ -13,7 +13,13 @@ permissions:
 
 jobs:
   test:
+    name: Tests - ${{ matrix.browser }}
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
 
     steps:
       - name: Checkout repository
@@ -29,9 +35,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright browser
         run: |
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.browser }}
 
       - name: Create reports folder
         run: mkdir -p reports
@@ -39,7 +45,7 @@ jobs:
       - name: Run automation tests
         run: |
           python -m pytest tests -v \
-            --browser chromium \
+            --browser ${{ matrix.browser }} \
             --html=reports/report.html \
             --self-contained-html
 
@@ -47,6 +53,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-html-report
+          name: playwright-report-${{ matrix.browser }}
           path: reports/report.html
           if-no-files-found: ignore
