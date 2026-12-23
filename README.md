@@ -149,4 +149,8 @@ QA Python Engineer
 
 GitHub: https://github.com/Nimra-Ghulam-Fareed
 
+## Project Status
+
+Automated testing and CI/CD pipeline configured with GitHub Actions.
+
 :::
