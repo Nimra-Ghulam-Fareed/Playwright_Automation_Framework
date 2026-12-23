@@ -1,0 +1,21 @@
+
+[
+    {
+        "test_case": "invalid_username",
+        "username": "wrong_user",
+        "password": "SuperSecretPassword!",
+        "expected_message": "Your username is invalid!"
+    },
+    {
+        "test_case": "invalid_password",
+        "username": "tomsmith",
+        "password": "wrong_password",
+        "expected_message": "Your password is invalid!"
+    },
+    {
+        "test_case": "empty_credentials",
+        "username": "",
+        "password": "",
+        "expected_message": "Your username is invalid!"
+    }
+]

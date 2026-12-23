@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.idea/
+.venv/
+venv/
+
+reports/
+logs/
+screenshots/
+test-results/
