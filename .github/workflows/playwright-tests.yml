@@ -4,9 +4,14 @@ name: Playwright Automation Tests
 on:
   push:
     branches: [main]
+
   pull_request:
     branches: [main]
+
   workflow_dispatch:
+
+  schedule:
+    - cron: "0 2 * * *"
 
 permissions:
   contents: read
@@ -56,3 +61,4 @@ jobs:
           name: playwright-report-${{ matrix.browser }}
           path: reports/report.html
           if-no-files-found: ignore
+
